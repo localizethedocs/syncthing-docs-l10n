@@ -34,7 +34,10 @@
 
 <h2 id="introduction"><a href="#table-of-contents">介紹</a></h2>
 
-<div align="center"><a href="https://localizethedocs.zulipchat.com" title="Zulip Chat" target="_blank">
+<div align="center"><a href="https://localizethedocs.discourse.group" title="Discourse Forum" target="_blank">
+  <img alt="Discourse Forum" src="https://img.shields.io/badge/Discourse-Forum-blue.svg?logo=discourse&style=flat&logoColor=white" />
+</a>
+<a href="https://localizethedocs.zulipchat.com" title="Zulip Chat" target="_blank">
   <img alt="Zulip Chat" src="https://img.shields.io/badge/Zulip-Chat-blue.svg?logo=zulip&style=flat&logoColor=white" />
 </a>
 <a href="https://github.com/localizethedocs/syncthing-docs-l10n/stargazers" title="GitHub Stars" target="_blank">
@@ -408,7 +411,7 @@ VERSION=latest
 git clone --recurse-submodule https://github.com/localizethedocs/syncthing-docs-l10n.git
 cd syncthing-docs-l10n
 cmake --preset ${LANGUAGE} -DVERSION=${VERSION}
-cmake --build out/build/${LANGUAGE}
+cmake --build --preset ${LANGUAGE}
 ```
 
 您可以透過飛出式導航選單切換到其他可用的語言和版本。
