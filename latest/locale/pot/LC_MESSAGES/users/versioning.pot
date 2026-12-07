@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Syncthing latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-26 16:07+0000\n"
+"POT-Creation-Date: 2026-12-07 22:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -67,14 +67,22 @@ msgid ""
 "available to clean the trash can from files older than a specified number of "
 "days.  If this is set to a positive number of days, files will be removed "
 "when they have been in the trash can that long.  Setting this to zero "
-"prevents any files from being removed from the trash can automatically."
+"prevents any files from being removed based on age."
 msgstr ""
 
-#: ../../../users/versioning.rst:42
+#: ../../../users/versioning.rst:41
+msgid ""
+"The :opt:`~folder.versioning.params.maxSize` option (added in 2.2.0) limits "
+"the total size of files in the trash can. During cleanup, files past the age "
+"limit are removed first, then the oldest remaining files are removed until "
+"the total size fits within the limit. Zero means unlimited."
+msgstr ""
+
+#: ../../../users/versioning.rst:47
 msgid "Simple File Versioning"
 msgstr ""
 
-#: ../../../users/versioning.rst:44
+#: ../../../users/versioning.rst:49
 msgid ""
 "With \"Simple File Versioning\" files are moved to the ``.stversions`` "
 "folder when replaced or deleted on a remote device.  In addition to "
@@ -87,11 +95,20 @@ msgid ""
 "other devices sharing the same folder."
 msgstr ""
 
-#: ../../../users/versioning.rst:55
+#: ../../../users/versioning.rst:58
+msgid ""
+"The :opt:`~folder.versioning.params.maxSize` option (added in 2.2.0) also "
+"applies to simple versioning. During cleanup, version count and age limits "
+"are applied first, then the oldest remaining versions across all files are "
+"removed until their total size fits within the limit. Versions are ordered "
+"by the timestamp in their filename. Zero means unlimited."
+msgstr ""
+
+#: ../../../users/versioning.rst:66
 msgid "Staggered File Versioning"
 msgstr ""
 
-#: ../../../users/versioning.rst:57
+#: ../../../users/versioning.rst:68
 msgid ""
 "With \"Staggered File Versioning\" files are also moved to the "
 "``.stversions`` folder when replaced or deleted on a remote device (just "
@@ -100,50 +117,50 @@ msgid ""
 "allowed in an interval."
 msgstr ""
 
-#: ../../../users/versioning.rst:62
+#: ../../../users/versioning.rst:73
 msgid ""
 "The following intervals are used and they each have a maximum number of "
 "files that will be kept for each."
 msgstr ""
 
-#: ../../../users/versioning.rst:65
+#: ../../../users/versioning.rst:76
 msgid "1 Hour"
 msgstr ""
 
-#: ../../../users/versioning.rst:66
+#: ../../../users/versioning.rst:77
 msgid ""
 "For the first hour, the oldest version in every 30-seconds interval is kept."
 msgstr ""
 
-#: ../../../users/versioning.rst:68
+#: ../../../users/versioning.rst:79
 msgid "1 Day"
 msgstr ""
 
-#: ../../../users/versioning.rst:69
+#: ../../../users/versioning.rst:80
 msgid "For the first day, the oldest version in every hour is kept."
 msgstr ""
 
-#: ../../../users/versioning.rst:70
+#: ../../../users/versioning.rst:81
 msgid "30 Days"
 msgstr ""
 
-#: ../../../users/versioning.rst:71
+#: ../../../users/versioning.rst:82
 msgid "For the first 30 days, the oldest version in every day is kept."
 msgstr ""
 
-#: ../../../users/versioning.rst:72
+#: ../../../users/versioning.rst:83
 msgid "Until Maximum Age"
 msgstr ""
 
-#: ../../../users/versioning.rst:73
+#: ../../../users/versioning.rst:84
 msgid "Until maximum age, the oldest version in every week is kept."
 msgstr ""
 
-#: ../../../users/versioning.rst:74
+#: ../../../users/versioning.rst:85
 msgid "Maximum Age"
 msgstr ""
 
-#: ../../../users/versioning.rst:75
+#: ../../../users/versioning.rst:86
 msgid ""
 "The maximum time to keep a version in days. For example, to keep replaced or "
 "deleted files in the ``.stversions`` folder for an entire year, use 365. If "
@@ -152,7 +169,7 @@ msgid ""
 "versions forever.**"
 msgstr ""
 
-#: ../../../users/versioning.rst:81
+#: ../../../users/versioning.rst:92
 msgid ""
 "This means that there is only one version in each interval and as files age "
 "they will be deleted unless when the interval they are entering is empty. By "
@@ -160,18 +177,18 @@ msgid ""
 "is overwritten."
 msgstr ""
 
-#: ../../../users/versioning.rst:86
+#: ../../../users/versioning.rst:97
 msgid ""
 "For more info, check the `unit test file <https://github.com/syncthing/"
 "syncthing/blob/main/lib/versioner/staggered_test.go#L32>`__ that shows which "
 "versions are deleted for a specific run."
 msgstr ""
 
-#: ../../../users/versioning.rst:91
+#: ../../../users/versioning.rst:102
 msgid "External File Versioning"
 msgstr ""
 
-#: ../../../users/versioning.rst:93
+#: ../../../users/versioning.rst:104
 msgid ""
 "This versioning strategy delegates the decision on what to do to "
 "an :opt:`external command <folder.versioning.params.command>` (e.g. a "
@@ -181,23 +198,23 @@ msgid ""
 "use the following templated arguments or environment variables:"
 msgstr ""
 
-#: ../../../users/versioning.rst:106
+#: ../../../users/versioning.rst:117
 msgid "``%FOLDER_PATH%`` (``$FOLDER_PATH``)"
 msgstr ""
 
-#: ../../../users/versioning.rst:107
+#: ../../../users/versioning.rst:118
 msgid "Path to the folder"
 msgstr ""
 
-#: ../../../users/versioning.rst:109
+#: ../../../users/versioning.rst:120
 msgid "``%FILE_PATH%`` (``$FILE_PATH``)"
 msgstr ""
 
-#: ../../../users/versioning.rst:110
+#: ../../../users/versioning.rst:121
 msgid "Path to the file within the folder"
 msgstr ""
 
-#: ../../../users/versioning.rst:112
+#: ../../../users/versioning.rst:123
 msgid ""
 "Note that the former expands to the path of the actual Syncthing folder, and "
 "the latter to the path inside that folder. For instance, if you use the "
@@ -207,14 +224,14 @@ msgid ""
 "will be ``Family photos\\IMG_2021-03-01.jpg``."
 msgstr ""
 
-#: ../../../users/versioning.rst:121
+#: ../../../users/versioning.rst:132
 msgid ""
 "You should consider file paths as untrusted user input and treat them "
 "accordingly. Do not assume that they are free from malicious characters or "
 "commands."
 msgstr ""
 
-#: ../../../users/versioning.rst:125
+#: ../../../users/versioning.rst:136
 msgid ""
 "Syncthing will properly ensure unquoted template variables are passed as "
 "individual parameter values, as in ``somecommand %FOLDER_PATH% "
@@ -222,24 +239,24 @@ msgid ""
 "is also valid."
 msgstr ""
 
-#: ../../../users/versioning.rst:130
+#: ../../../users/versioning.rst:141
 msgid ""
 "Any form of shell wrapping in the command, such as :strike:`sh -c \"echo "
 "%FOLDER_PATH%/%FILE_PATH%\"`, is invalid. Syncthing may reject such commands "
 "as unsafe."
 msgstr ""
 
-#: ../../../users/versioning.rst:136
+#: ../../../users/versioning.rst:147
 msgid ""
 "The environment variables ``$FOLDER_PATH`` and ``$FILE_PATH`` which can be "
 "used in the script instead of the command line template placeholders."
 msgstr ""
 
-#: ../../../users/versioning.rst:140
+#: ../../../users/versioning.rst:151
 msgid "Example for Unixes"
 msgstr ""
 
-#: ../../../users/versioning.rst:142
+#: ../../../users/versioning.rst:153
 msgid ""
 "Let's say I want to keep the latest version of each file as they are "
 "replaced or removed; essentially I want a \"trash can\"-like behavior. For "
@@ -247,7 +264,7 @@ msgid ""
 "onlylatest.sh`` (i.e. the ``bin`` directory in my home directory):"
 msgstr ""
 
-#: ../../../users/versioning.rst:147
+#: ../../../users/versioning.rst:158
 msgid ""
 "#!/bin/sh\n"
 "set -eu\n"
@@ -266,47 +283,47 @@ msgid ""
 "mv -f \"$folderpath/$filepath\" \"$versionspath/$filepath\""
 msgstr ""
 
-#: ../../../users/versioning.rst:165
+#: ../../../users/versioning.rst:176
 msgid ""
 "I must ensure that the script has execute permissions (``chmod 755 "
 "onlylatest.sh``), then configure Syncthing with command ``/Users/jb/bin/"
 "onlylatest.sh %FOLDER_PATH% %FILE_PATH%``"
 msgstr ""
 
-#: ../../../users/versioning.rst:168
+#: ../../../users/versioning.rst:179
 msgid ""
 "Let's assume I have a folder \"default\" in ~/Sync, and that within that "
 "folder there is a file ``docs/letter.txt`` that is being replaced or "
 "deleted. The script will be called as if I ran this from the command line::"
 msgstr ""
 
-#: ../../../users/versioning.rst:172
+#: ../../../users/versioning.rst:183
 msgid "$ /Users/jb/bin/onlylatest.sh /Users/jb/Sync docs/letter.txt"
 msgstr ""
 
-#: ../../../users/versioning.rst:174
+#: ../../../users/versioning.rst:185
 msgid ""
 "The script will then move the file in question to ``~/.trashcan/docs/"
 "letter.txt``, replacing any previous version of that letter that may already "
 "have been there."
 msgstr ""
 
-#: ../../../users/versioning.rst:179
+#: ../../../users/versioning.rst:190
 msgid "Examples for Windows"
 msgstr ""
 
-#: ../../../users/versioning.rst:182
+#: ../../../users/versioning.rst:193
 msgid "Move to a given folder using the command prompt (:abbr:`CMD`)"
 msgstr ""
 
-#: ../../../users/versioning.rst:184
+#: ../../../users/versioning.rst:195
 msgid ""
 "On Windows we can use a batch script to perform the same \"trash can\"-like "
 "behavior as mentioned above. I created the following script and saved it as "
 "``C:\\Users\\mfrnd\\Scripts\\onlylatest.bat``."
 msgstr ""
 
-#: ../../../users/versioning.rst:188
+#: ../../../users/versioning.rst:199
 msgid ""
 "@echo off\n"
 "\n"
@@ -332,17 +349,17 @@ msgid ""
 "move /y \"%folder_path%\\%file_path%\" \"%versions_path%\\%file_path%\""
 msgstr ""
 
-#: ../../../users/versioning.rst:212
+#: ../../../users/versioning.rst:223
 msgid ""
 "Finally, I set ``\"C:\\Users\\mfrnd\\Scripts\\onlylatest.bat\" "
 "\"%FOLDER_PATH%\" \"%FILE_PATH%\"`` as the command name in Syncthing."
 msgstr ""
 
-#: ../../../users/versioning.rst:216
+#: ../../../users/versioning.rst:227
 msgid "Move to the Recycle Bin using PowerShell"
 msgstr ""
 
-#: ../../../users/versioning.rst:218
+#: ../../../users/versioning.rst:229
 msgid ""
 "We can use PowerShell to send files directly to the Recycle Bin, which "
 "mimics the behaviour of deleting them using the Windows Explorer. Firstly, "
@@ -350,7 +367,7 @@ msgid ""
 "\\Users\\User\\Scripts\\SendToRecycleBin.ps1``."
 msgstr ""
 
-#: ../../../users/versioning.rst:223
+#: ../../../users/versioning.rst:234
 msgid ""
 "# PowerShell has no native method to recycle files, so we use Visual\n"
 "# Basic to perform the operation. If succeeded, we also include the\n"
@@ -362,14 +379,14 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../users/versioning.rst:234
+#: ../../../users/versioning.rst:245
 msgid ""
 "Alternatively, the script can be expanded to send only deleted files to the "
 "Recycle Bin, and permanently delete modified ones, which makes it more "
 "consistent with how the Explorer works."
 msgstr ""
 
-#: ../../../users/versioning.rst:238
+#: ../../../users/versioning.rst:249
 msgid ""
 "# PowerShell has no native method to recycle files, so we use Visual\n"
 "# Basic to perform the operation.\n"
@@ -393,7 +410,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../users/versioning.rst:260
+#: ../../../users/versioning.rst:271
 msgid ""
 "Finally, we set the command name in Syncthing to ``powershell.exe "
 "-ExecutionPolicy Bypass -File \"C:"
@@ -401,7 +418,7 @@ msgid ""
 "\"``."
 msgstr ""
 
-#: ../../../users/versioning.rst:264
+#: ../../../users/versioning.rst:275
 msgid ""
 "The only caveat that you should be aware of is that if your Syncthing folder "
 "is located on a portable storage, such as a USB stick, or if you have the "
@@ -409,18 +426,18 @@ msgid ""
 "permanently."
 msgstr ""
 
-#: ../../../users/versioning.rst:270
+#: ../../../users/versioning.rst:281
 msgid "Configuration Parameter Reference"
 msgstr ""
 
-#: ../../../users/versioning.rst:272
+#: ../../../users/versioning.rst:283
 msgid ""
 "The versioning settings are grouped into their own section of each folder in "
 "the :opt:`configuration file <folder.versioning>`.  The following shows an "
 "example of such a section in the XML:"
 msgstr ""
 
-#: ../../../users/versioning.rst:276
+#: ../../../users/versioning.rst:287
 msgid ""
 "<folder id=\"...\">\n"
 "    <versioning type=\"simple\">\n"
@@ -429,17 +446,18 @@ msgid ""
 "        <fsType>basic</fsType>\n"
 "        <param key=\"cleanoutDays\" val=\"0\"></param>\n"
 "        <param key=\"keep\" val=\"5\"></param>\n"
+"        <param key=\"maxSize\" val=\"0\"></param>\n"
 "    </versioning>\n"
 "</folder>"
 msgstr ""
 
-#: ../../../users/versioning.rst:290
+#: ../../../users/versioning.rst:302
 msgid ""
 "Selects one of the versioning strategies: ``trashcan``, ``simple``, "
 "``staggered``, ``external`` or leave empty to disable versioning completely."
 msgstr ""
 
-#: ../../../users/versioning.rst:295
+#: ../../../users/versioning.rst:307
 msgid ""
 "Overrides the path where old versions of files are stored and defaults to "
 "``.stversions`` if left empty.  An absolute or relative path can be "
@@ -448,13 +466,13 @@ msgid ""
 "for the ``external`` versioning strategy."
 msgstr ""
 
-#: ../../../users/versioning.rst:301
+#: ../../../users/versioning.rst:313
 msgid ""
 "This option used to be stored under the keys ``fsPath`` or ``versionsPath`` "
 "in the :opt:`~folder.versioning.params` element."
 msgstr ""
 
-#: ../../../users/versioning.rst:306
+#: ../../../users/versioning.rst:318
 msgid ""
 "The internal file system implementation used to access this versions folder. "
 "Only applies if :opt:`~folder.versioning.fsPath` is also set non-empty, "
@@ -463,47 +481,54 @@ msgid ""
 "the ``external`` versioning strategy."
 msgstr ""
 
-#: ../../../users/versioning.rst:312
+#: ../../../users/versioning.rst:324
 msgid ""
 "This option used to be stored under the key ``fsType`` in "
 "the :opt:`~folder.versioning.params` element."
 msgstr ""
 
-#: ../../../users/versioning.rst:317
+#: ../../../users/versioning.rst:329
 msgid ""
 "The interval, in seconds, for running cleanup in the versions folder.  Zero "
 "to disable periodic cleaning.  Limited to one year (31536000 seconds). "
 "Ignored for the ``external`` versioning strategy."
 msgstr ""
 
-#: ../../../users/versioning.rst:321
+#: ../../../users/versioning.rst:333
 msgid ""
 "This option used to be stored under the key ``cleanInterval`` in "
 "the :opt:`~folder.versioning.params` element."
 msgstr ""
 
-#: ../../../users/versioning.rst:326
+#: ../../../users/versioning.rst:338
 msgid ""
 "Each versioning strategy can have configuration parameters specific to its "
 "implementation under this element."
 msgstr ""
 
-#: ../../../users/versioning.rst:331
+#: ../../../users/versioning.rst:343
 msgid ""
 "The number of days to keep files in the versions folder.  Zero means to keep "
 "forever.  Older elements encountered during cleanup are removed."
 msgstr ""
 
-#: ../../../users/versioning.rst:336
+#: ../../../users/versioning.rst:348
+msgid ""
+"The maximum total size of versioned files, in bytes. Zero means unlimited. "
+"During cleanup, the oldest files are removed until the total size fits "
+"within this limit, after applying age and version count limits."
+msgstr ""
+
+#: ../../../users/versioning.rst:354
 msgid "The number of old versions to keep, per file."
 msgstr ""
 
-#: ../../../users/versioning.rst:340
+#: ../../../users/versioning.rst:358
 msgid ""
 "The maximum time to keep a version, in seconds.  Zero means to keep forever."
 msgstr ""
 
-#: ../../../users/versioning.rst:344
+#: ../../../users/versioning.rst:362
 msgid ""
 "External command to execute for storing a file version about to be replaced "
 "or deleted.  If the path to the application contains spaces, it should be "
