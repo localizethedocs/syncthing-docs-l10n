@@ -47,9 +47,9 @@
     "branch" : "main",
     "commit" : 
     {
-      "date" : "2026-10-21 07:51:49 +0000",
-      "hash" : "f02059067d50cc30e29fc83f1c0e3636da29ed3b",
-      "title" : "Update version list"
+      "date" : "2026-12-06 10:32:54 +0100",
+      "hash" : "8a1eea3ffe0da69dd371a5b9ccb45b8c5063069a",
+      "title" : "users: document max size option for versioning"
     }
   },
   "type" : "branch",
