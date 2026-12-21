@@ -47,9 +47,9 @@
     "branch" : "main",
     "commit" : 
     {
-      "date" : "2026-10-21 07:51:49 +0000",
-      "hash" : "f02059067d50cc30e29fc83f1c0e3636da29ed3b",
-      "title" : "Update version list"
+      "date" : "2026-12-20 17:46:00 +0100",
+      "hash" : "6f450a99542897243a164ad9e99ebbf05b57d450",
+      "title" : "chore(contrib): add Conflict Preview to community conflict tools (#1030)"
     }
   },
   "type" : "branch",
