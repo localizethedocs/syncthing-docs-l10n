@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Syncthing latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-26 16:07+0000\n"
+"POT-Creation-Date: 2026-12-21 18:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -367,6 +367,18 @@ msgstr ""
 
 #: ../../../users/releases.csv:1
 msgid "Date"
+msgstr ""
+
+#: ../../../users/releases.csv:1
+msgid "**v2.2.0**"
+msgstr ""
+
+#: ../../../users/releases.csv:1
+msgid "go1.27.4"
+msgstr ""
+
+#: ../../../users/releases.csv:1
+msgid "2026-12-08"
 msgstr ""
 
 #: ../../../users/releases.csv:1

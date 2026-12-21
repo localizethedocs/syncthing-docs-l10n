@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Syncthing latest\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-06 09:56+0000\n"
+"POT-Creation-Date: 2026-12-21 18:36+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -53,7 +53,7 @@ msgstr ""
 
 #: ../../../dev/debugging.rst:26
 msgid ""
-"First, an extract of database metadata for the file, taked by the command::"
+"First, an extract of database metadata for the file, taken by the command::"
 msgstr ""
 
 #: ../../../dev/debugging.rst:28
@@ -70,7 +70,7 @@ msgstr ""
 
 #: ../../../dev/debugging.rst:35
 msgid ""
-"Second, details of the file information for the file in question, taked by "
+"Second, details of the file information for the file in question, taken by "
 "the command::"
 msgstr ""
 
